@@ -1,0 +1,30 @@
+Prerequisites 
+
+sudo apt install -y openssh-server python3 sudo
+sudo systemctl enable --now ssh
+python3 --version
+
+Verify IP addresses of all nodes
+ip addr / ifconfig / nmcli
+
+Setup SSH key pairs for login
+ssh-keygen -t ed25519 -C "ansible-controller"
+
+Copy public key to VMs
+ssh-copy-id username@vm-ip-address
+
+
+
+Instead of entering your passphrase every time Ansible connects to a managed node, SSH Agent keeps the decrypted key available for authentication during your session.
+Never put your SSH private-key passphrase directly into ansible.cfg or your inventory.
+
+	Private key - ~/.ssh/id_ed25519
+	Public key - ~/.ssh/id_ed25519.pub
+	
+	Add private key - ssh-add ~/.ssh/id_ed25519
+	Verify - ssh-add -l
+	
+
+
+Create directories
+mkdir -p ~/ansible/{inventory,playbooks,roles,files,templates}
